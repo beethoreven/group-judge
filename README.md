@@ -75,6 +75,8 @@ git add group-judge-web
 git commit -m "Update group-judge-web submodule pointer"
 ```
 
+後端 `group-judge-backend` 是私人 repo，沒有權限的話只抓得到前端。
+
 外層記的是每個子模組的某一個 commit，不是「最新版」。不做 `git add` 和 `commit`，別人 clone 下來拿到的還是舊版本。
 
 ### 上線 SOP
@@ -206,6 +208,8 @@ cd ..
 git add group-judge-web
 git commit -m "Update group-judge-web submodule pointer"
 ```
+
+The backend, `group-judge-backend`, is a private repo; without access you only get the frontend.
 
 This repo records one specific commit of each submodule, not "the latest". Without the `git add` and `commit`, anyone who clones still gets the old version.
 
