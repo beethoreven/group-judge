@@ -101,7 +101,7 @@ git commit -m "Update group-judge-web submodule pointer"
 **3. Google Cloud Console（後台登入）**
 
 1. 到 https://console.cloud.google.com/apis/credentials 按 Create Credentials → OAuth client ID，類型選「網頁應用程式」。
-2. 「已授權的 JavaScript 來源」填 `https://<你的 GitHub 帳號或組織>.github.io`，只有網域，不含後面的 repo 路徑。本機要測的話再加 `http://localhost:5173`。重新導向 URI 不用填。
+2. 「已授權的 JavaScript 來源」填 `https://<你的 GitHub 帳號或組織>.github.io`，只有網域，不含後面的 repo 路徑。重新導向 URI 不用填。本機測試請另外建一個 OAuth 用戶端給 `http://localhost:5173` 用，不要把 localhost 加進正式的用戶端。
 3. 第一次用這個專案要先設 OAuth 同意畫面（External，填 App 名稱與聯絡 email）。發佈狀態是 Testing 時只有 Test users 登得進來：把管理員的 Google 帳號加進去，或直接按 Publish。
 4. 拿到的 Client ID 填進 Render 的 `GOOGLE_CLIENT_ID`，下一步也要用。
 
@@ -235,7 +235,7 @@ The frontend, the backend, and Google sign-in each need the others' addresses in
 **3. Google Cloud Console (dashboard sign-in)**
 
 1. At https://console.cloud.google.com/apis/credentials click Create Credentials → OAuth client ID, type "Web application".
-2. Under "Authorized JavaScript origins" enter `https://<your GitHub account or organization>.github.io`, the domain only, without the repo path. For local testing also add `http://localhost:5173`. No redirect URI is needed.
+2. Under "Authorized JavaScript origins" enter `https://<your GitHub account or organization>.github.io`, the domain only, without the repo path. No redirect URI is needed. For local testing, create a separate OAuth client for `http://localhost:5173`; don't add localhost to the production client.
 3. The first time you use the project, set up the OAuth consent screen (External, an app name and a contact email). While the publishing status is Testing, only Test users can sign in: add the admins' Google accounts, or click Publish.
 4. Put the Client ID in Render's `GOOGLE_CLIENT_ID`; the next step needs it too.
 
