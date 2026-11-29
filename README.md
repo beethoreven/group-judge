@@ -11,7 +11,9 @@
 | `group-judge-backend/` | LINE bot 的 webhook 與後台 API（Flask + Postgres） | Render，資料庫是 Neon Postgres |
 | `group-judge-web/` | 管理員用的網頁後台（純靜態，沒有 build step） | GitHub Pages |
 
-### 小判官做什麼
+### 系統說明
+
+#### 小判官做什麼
 
 | 誰、在哪裡 | 說什麼 | 小判官 |
 |---|---|---|
@@ -25,7 +27,7 @@
 
 後台用 Google 帳號登入，只有管理員進得來。頁籤有：版規、待移除名單、訊息、成員、發話對照、未知發話、操作紀錄。待移除名單是「整理當月的前兩個完整月份裡沒有任何發話的人」；管理員可以手動增減，被拿掉的人進白名單。
 
-### 設計重點
+#### 設計重點
 
 **繞著 LINE 平台的限制設計。**
 
@@ -45,7 +47,7 @@
 
 **操作紀錄。** 後台每個會改資料的動作、每次登入、被擋下的後台操作都記下來。這張表只能新增，半年內的改不了也刪不掉，超過 180 天的自動清除。
 
-### 已知限制
+#### 已知限制
 
 - 換上小判官之前的發話它不知道，頭一兩次整理的名單會列多，要人工對照。
 - 用名字接帳號可能接錯人（見上面）。
@@ -141,7 +143,9 @@ Group Judge is a monthly housekeeping tool for one LINE group. It replies with t
 | `group-judge-backend/` | LINE bot webhook and admin API (Flask + Postgres) | Render, with a Neon Postgres database |
 | `group-judge-web/` | Admin dashboard (plain static site, no build step) | GitHub Pages |
 
-### What the Bot Does
+### System Overview
+
+#### What the Bot Does
 
 | Who, where | Says | Bot |
 |---|---|---|
@@ -155,7 +159,7 @@ It also quietly records who spoke how many times in which month (**no message co
 
 The dashboard uses Google sign-in, and only admins can get in. Its tabs are: Rules, Removal List, Messages, Members, Speaking Check, Unknown Senders, and Activity Log. The removal list is "everyone who did not speak at all in the two full months before the housekeeping month". Admins can add or drop people by hand, and anyone dropped goes on the whitelist.
 
-### Key Design Decisions
+#### Key Design Decisions
 
 **Built around LINE platform limits.**
 
@@ -175,7 +179,7 @@ The dashboard uses Google sign-in, and only admins can get in. Its tabs are: Rul
 
 **Activity log.** Every dashboard action that changes data, every sign-in, and every refused dashboard request is recorded. The table only accepts new rows; rows younger than six months cannot be changed or deleted, and rows older than 180 days are cleared automatically.
 
-### Known Limitations
+#### Known Limitations
 
 - The bot knows nothing about messages from before it joined, so the first one or two removal lists include too many people and need manual checking.
 - Linking by name can attach the wrong person (see above).
