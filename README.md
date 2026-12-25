@@ -35,15 +35,17 @@
 - 推播到群組按人數計費，免費額度很快就用完，所以公告一律是「管理員在群組叫它、它回覆」，回覆不佔額度。
 - 有些用戶端發的訊息 LINE 不附發話者。這種訊息只留時間與開頭 60 個字（一百天後刪除），讓管理員在「未知發話」頁籤指認。這是整個系統唯一存訊息內容的地方，是刻意的取捨：不存就完全沒有線索。
 
-**資料庫一個月只能醒著有限的時數。** Neon 免費方案的資料庫閒置幾分鐘才會睡，每碰一次就醒一段時間。所以後端會估計這個月醒了多久：到了門檻就改成每個人每月只有第一則立刻寫，其他的先記在記憶體、晚點補寫。「有沒有發話」不受影響，只有則數會晚一點。陌生人私訊、群組裡說「版規」、沒有有效憑證的請求，都不會碰資料庫。
+**資料庫一個月只能醒著有限的時數。** Neon 免費方案的資料庫閒置幾分鐘才會睡，每碰一次就醒一段時間。所以後端會估計這個月醒了多久：到了門檻就改成每個人每月只有第一則立刻寫，其他的先記在記憶體、晚點補寫。「有沒有發話」不受影響，只有則數會晚一點。陌生人私訊、群組裡說「版規」、不是管理員的帳號登入後台這類誰都能一直重複的事，不會每次都叫醒資料庫。
 
 **用名字接上 LINE 帳號。** 從舊工具匯入的成員只有名字，沒有 LINE 帳號。小判官第一次看到某人說話（或被別人 tag）時，如果名單裡剛好有一筆還沒接上帳號、名字相同的資料，就把他的帳號接上去，匯入的加入時間與發話紀錄從此算他的。名字只差表情符號、全半形、大小寫也算相同；同名的有兩筆以上就不接，交給管理員在後台合併。
 
 - 這是**刻意的取捨**：不這樣做，就得請四百多位成員各自配合一次才認得出人。
-- 代價是名字相同不等於同一個人，可能接錯；接錯時，那一筆資料（包括身分）就跟著錯的帳號走。
-- 降低風險的做法：同名就不接；管理員可以在後台合併、修正；有新的人拿到管理員權限時，小判官會私訊案主；後台每個動作都有操作紀錄。
+- 代價是名字相同不等於同一個人，可能接錯；接錯時，那一筆的加入時間與發話紀錄就跟著錯的帳號走。
+- 降低風險的做法：同名就不接；管理員那幾筆不自動接，要在後台合併；管理員可以在後台合併、修正；有人拿到或失去管理員權限時，小判官會私訊案主；後台每個動作都有操作紀錄。
 
 **管理員被異常踢出時示警。** LINE 的離開事件不分自己退出還是被踢，所以判斷的是「管理員事先沒說『準備離開』就離開了」。這時小判官會私訊每位管理員，並在群組 tag 所有人；推播被額度擋下的話，改用下一則訊息的回覆補上。
+
+**誰算管理員。** 身分是管理員、而且不在黑名單的人；列入黑名單就同時失去後台與指令的權限。第一位管理員（案主）的身分、email 與黑名單，別人改不動。
 
 **操作紀錄。** 後台每個會改資料的動作、每次登入、被擋下的後台操作都記下來。這張表只能新增，半年內的改不了也刪不掉，超過 180 天的自動清除。
 
@@ -169,15 +171,17 @@ The dashboard uses Google sign-in, and only admins can get in. Its tabs are: Rul
 - Pushing a message to a group is billed per member, and the free quota runs out fast. So every announcement is "an admin calls the bot in the group and it replies"; replies do not use the quota.
 - LINE does not attach the sender for messages from some clients. For those messages the bot keeps only the time and the first 60 characters (deleted after 100 days), so admins can identify the sender in the Unknown Senders tab. This is the only place the system stores message content, and it is a deliberate trade-off: without it there would be no clue at all.
 
-**The database may only be awake a limited number of hours per month.** Neon's free-tier database sleeps only after a few idle minutes, and every touch keeps it awake for a while. So the backend estimates how long it has been awake this month. Past a threshold, only each member's first message of the month is written immediately; the rest are kept in memory and written later. "Did this person speak" stays correct; only the counts lag a little. Private messages from strangers, the rules keyword in the group, and requests without a valid session never touch the database.
+**The database may only be awake a limited number of hours per month.** Neon's free-tier database sleeps only after a few idle minutes, and every touch keeps it awake for a while. So the backend estimates how long it has been awake this month. Past a threshold, only each member's first message of the month is written immediately; the rest are kept in memory and written later. "Did this person speak" stays correct; only the counts lag a little. Things anyone can keep repeating, such as private messages from strangers, the rules keyword in the group, or a non-admin account trying to sign in, do not wake the database every time.
 
 **Linking LINE accounts by name.** Members imported from the old tool have only names, no LINE account. The first time the bot sees someone speak (or sees them tagged), if exactly one unlinked record has the same name, it links their account to that record, and the imported join date and speaking history become theirs. Names that differ only in emoji, full-width or half-width characters, or letter case count as the same. If two or more records share the name, it does not link and leaves the merge to an admin on the dashboard.
 
 - This is a **deliberate trade-off**: without it, the bot could recognise people only if each of the 400-plus members did something first.
-- The cost is that the same name does not prove the same person, so a link can be wrong. A wrong link carries that record, including its role, to the wrong account.
-- What limits the risk: no link when names are shared; admins can merge and correct records on the dashboard; the bot messages the owner whenever someone new gains admin rights; and every dashboard action is in the activity log.
+- The cost is that the same name does not prove the same person, so a link can be wrong. A wrong link carries that record's join date and speaking history to the wrong account.
+- What limits the risk: no link when names are shared; admins' records are never linked automatically and must be merged on the dashboard; admins can merge and correct records there; the bot messages the owner whenever someone gains or loses admin rights; and every dashboard action is in the activity log.
 
 **Alerting when an admin is kicked out.** LINE's leave event does not say whether someone left or was kicked, so the bot checks whether an admin left without first saying "about to leave". If so, it messages every admin privately and tags everyone in the group. If the group push is refused for lack of quota, it says the same thing in its reply to the next message.
+
+**Who counts as an admin.** Someone whose role is admin and who is not on the blacklist; blacklisting an admin also takes away access to the dashboard and the bot's commands. Nobody else can change the first admin's (the owner's) role, email, or blacklist flag.
 
 **Activity log.** Every dashboard action that changes data, every sign-in, and every refused dashboard request is recorded. The table only accepts new rows; rows younger than six months cannot be changed or deleted, and rows older than 180 days are cleared automatically.
 
